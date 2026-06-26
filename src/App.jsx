@@ -2,10 +2,12 @@ import React, { useState, useMemo } from 'react';
 import {
   DndContext,
   PointerSensor,
+  KeyboardSensor,
   useSensor,
   useSensors,
   closestCorners
 } from '@dnd-kit/core';
+import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { v4 as uuidv4 } from 'uuid';
 import { KanbanSquare, Sparkles } from 'lucide-react';
 
@@ -32,12 +34,15 @@ function App() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [taskToEdit, setTaskToEdit] = useState(null);
 
-  // Configure pointer sensors to ignore short clicks (so buttons function properly)
+  // Configure pointer and keyboard sensors for inclusive accessibility
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
         distance: 8, // Requires dragging 8px before activation
       },
+    }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
     })
   );
 
