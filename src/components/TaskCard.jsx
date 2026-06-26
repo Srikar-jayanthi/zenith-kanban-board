@@ -33,7 +33,7 @@ export function TaskCard({ task, onEdit, onDelete }) {
     if (!dateStr) return '';
     try {
       return format(parseISO(dateStr), 'MMM d, yyyy');
-    } catch (e) {
+    } catch {
       return dateStr;
     }
   };

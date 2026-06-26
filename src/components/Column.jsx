@@ -17,20 +17,6 @@ export function Column({ id, title, tasks, testId, children }) {
     id: id, // maps directly to the task status ('todo', 'in-progress', 'done')
   });
 
-  // Dynamic header styles for visual variety
-  const getHeaderColor = () => {
-    switch (id) {
-      case 'todo':
-        return 'border-indigo-500/50 text-indigo-400';
-      case 'in-progress':
-        return 'border-amber-500/50 text-amber-400';
-      case 'done':
-        return 'border-emerald-500/50 text-emerald-400';
-      default:
-        return 'border-slate-500/50 text-slate-400';
-    }
-  };
-
   return (
     <div
       ref={setNodeRef}
@@ -42,12 +28,14 @@ export function Column({ id, title, tasks, testId, children }) {
       }`}
     >
       {/* Column Header */}
-      <div className={`flex justify-between items-center px-5 py-4 border-b border-slate-800 bg-slate-900/30 rounded-t-2xl`}>
+      <div className="flex justify-between items-center px-5 py-4 border-b border-slate-800 bg-slate-900/30 rounded-t-2xl">
         <div className="flex items-center gap-2">
           <span className={`w-2 h-2 rounded-full ${
             id === 'todo' ? 'bg-indigo-500' : id === 'in-progress' ? 'bg-amber-500' : 'bg-emerald-500'
           }`} />
-          <h2 className="font-bold text-slate-200 tracking-wide text-base uppercase font-sans">
+          <h2 className={`font-bold tracking-wide text-sm uppercase font-sans ${
+            id === 'todo' ? 'text-indigo-400' : id === 'in-progress' ? 'text-amber-400' : 'text-emerald-400'
+          }`}>
             {title}
           </h2>
         </div>

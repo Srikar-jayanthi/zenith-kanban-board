@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { X, Calendar, AlertCircle } from 'lucide-react';
+import { X, AlertCircle } from 'lucide-react';
 
 /**
  * TaskForm modal component to create or edit a task.
